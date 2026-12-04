@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "Registro de Horas",
+  "short_name": "Horas",
+  "description": "Registro de horas de precursorado: ministerio y actividades teocráticas, con metas mensual y anual.",
+  "lang": "es-CR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#223a63",
+  "theme_color": "#223a63",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Registrar tiempo",
+      "short_name": "Registrar",
+      "description": "Abrir el formulario para registrar horas",
+      "url": "./#inicio",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Año de servicio",
+      "short_name": "Año",
+      "description": "Ver el resumen del año de servicio",
+      "url": "./#anio",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

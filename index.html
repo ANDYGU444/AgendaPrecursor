@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Registro de Horas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#223a63" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Registro de horas de precursorado: ministerio y actividades teocráticas.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
@@ -546,9 +557,60 @@ img, svg, video { max-width: 100%; }
   .btn-ghost:hover, .type-btn:hover, .stepper button:hover { background: transparent; }
 }
 
+
+/* =====================================================
+   PWA: instalación, firma "Hecho por RF" y pantalla de entrada
+   ===================================================== */
+:root { --rf-a: #4f5bff; --rf-b: #a855f7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rf-a: #8b94ff; --rf-b: #c58bfa; } }
+:root[data-theme="dark"] { --rf-a: #8b94ff; --rf-b: #c58bfa; }
+
+.app-head { padding-top: env(safe-area-inset-top, 0px); }
+.rf-sign { margin: 0; padding-top: 14px; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 12px; color: var(--muted); }
+.rf-sign a, .rf-mark {
+  font-weight: 700; text-decoration: none;
+  background: linear-gradient(90deg, var(--rf-a), var(--rf-b));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.rf-sign a:hover { text-decoration: underline; text-decoration-color: var(--rf-b); }
+.about-meta { margin: 0; color: var(--muted); }
+.about-rf { margin: 0; font-size: 12px; color: var(--muted); }
+.install-steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 6px; }
+.install-warn { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: .92rem; }
+
+.splash {
+  position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; background: var(--head-bg); color: var(--head-ink); text-align: center; transition: opacity .3s ease;
+}
+.splash.out { opacity: 0; pointer-events: none; }
+.splash img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.splash-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; color: var(--head-ink); }
+.splash-sub { margin: 0; font-size: 12px; color: var(--head-muted); }
+.splash .rf-link { font-weight: 700; text-decoration: none; background: linear-gradient(90deg, #8b94ff, #c58bfa); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 </style>
 </head>
 <body>
+<div class="splash" id="splash" hidden>
+  <img src="icons/icon-192.png" width="112" height="112" alt="">
+  <p class="splash-title">Registro de Horas</p>
+  <p class="splash-sub">Hecho por <a class="rf-link" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio">RF</a></p>
+</div>
+<script>
+(function () {
+  var sp = document.getElementById('splash');
+  if (!sp) return;
+  var st = false, seen = false;
+  try { st = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
+  if (/[?&]splash=1/.test(location.search)) st = true;
+  try { seen = sessionStorage.getItem('rh-splash') === '1'; } catch (e) {}
+  if (!st || seen) { sp.parentNode.removeChild(sp); return; }
+  try { sessionStorage.setItem('rh-splash', '1'); } catch (e) {}
+  sp.hidden = false;
+  setTimeout(function () { sp.classList.add('out'); }, 1100);
+  setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1500);
+})();
+</script>
+
 <header class="app-head">
   <div class="wrap">
     <div class="head-row">
@@ -572,6 +634,13 @@ img, svg, video { max-width: 100%; }
 </header>
 
 <main class="wrap">
+  <div class="note" id="installNote" hidden>
+    <p><strong>Instala la aplicación</strong> para abrirla desde tu pantalla de inicio y usarla sin conexión.</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-brand btn-sm" id="installNoteBtn">Instalar</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="installNoteX">Ahora no</button>
+    </div>
+  </div>
   <div class="note" id="demoNote" hidden>
     <p><strong>Estás viendo datos de ejemplo.</strong> Se quitan en cuanto registres tiempo o cambies un ajuste.</p>
     <button type="button" class="btn btn-brand btn-sm" id="demoBtn">Empezar con mis datos</button>
@@ -777,6 +846,16 @@ img, svg, video { max-width: 100%; }
   <!-- ===== CONFIGURACIÓN ===== -->
   <section id="pane-ajustes" data-pane="ajustes" aria-label="Configuración" hidden>
     <div class="set-grid" style="margin-top:18px">
+      <article class="card panel" id="installCard">
+        <div class="card-body">
+          <h2 class="panel-title">Instalar aplicación</h2>
+          <p class="mb-0" id="installText" style="color:var(--muted)"></p>
+          <ol class="install-steps" id="installSteps" hidden></ol>
+          <p class="install-warn" id="installWarn" hidden></p>
+          <div class="btn-row"><button type="button" class="btn btn-brand" id="installBtn" hidden>Instalar aplicación</button></div>
+        </div>
+      </article>
+
       <article class="card panel">
         <div class="card-body">
           <h2 class="panel-title">Perfil y meta</h2>
@@ -833,9 +912,20 @@ img, svg, video { max-width: 100%; }
           <div><button type="button" class="btn btn-danger-x" id="wipeBtn">Borrar todos los datos</button></div>
         </div>
       </article>
+
+      <article class="card panel">
+        <div class="card-body">
+          <h2 class="panel-title">Acerca de</h2>
+          <p class="about-meta">Registro de Horas · versión 1.0.0<br>Tus datos se guardan solo en este dispositivo.</p>
+          <p class="about-rf">Hecho por <a class="rf-mark" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio">RF</a></p>
+        </div>
+      </article>
+
     </div>
   </section>
 </main>
+<footer class="wrap rf-sign">Hecho por <a href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio">RF</a></footer>
+
 
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="cmTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
@@ -1658,6 +1748,99 @@ img, svg, video { max-width: 100%; }
   else init();
 })();
 
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var DISMISS_KEY = 'registro-horas-install-dismissed';
+  var deferred = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isFile = location.protocol === 'file:';
+  function $(id) { return document.getElementById(id); }
+  function standalone() {
+    try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+    catch (e) { return false; }
+  }
+  function dismissed() { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; } }
+  function setDismissed() { try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) { /* sin almacenamiento */ } }
+
+  function toast(msg) {
+    var box = $('toasts'); if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'toast app-toast show'; el.setAttribute('role', 'status');
+    var b = document.createElement('div'); b.className = 'toast-body'; b.textContent = msg;
+    el.appendChild(b); box.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3500);
+  }
+
+  function render() {
+    var text = $('installText'), steps = $('installSteps'), warn = $('installWarn'), btn = $('installBtn'), note = $('installNote');
+    if (!text) return;
+    var st = standalone();
+    steps.hidden = true; warn.hidden = true; btn.hidden = true; note.hidden = true;
+    steps.innerHTML = '';
+
+    if (st) {
+      text.textContent = 'Ya estás usando la aplicación instalada. Se abre desde tu pantalla de inicio y funciona sin conexión.';
+      return;
+    }
+    if (isFile) {
+      text.textContent = 'Para instalarla, el sitio debe abrirse desde una dirección que empiece con https:// (por ejemplo, GitHub Pages o Netlify). Desde un archivo guardado en el dispositivo el navegador no permite instalar.';
+      return;
+    }
+    if (deferred) {
+      text.textContent = 'Instálala para abrirla desde tu pantalla de inicio, a pantalla completa y sin conexión.';
+      btn.hidden = false;
+    } else if (isIOS) {
+      text.textContent = 'En iPhone y iPad se instala desde Safari:';
+      ['Toca el botón Compartir, el cuadrado con la flecha hacia arriba.',
+       'Elige «Añadir a pantalla de inicio».',
+       'Confirma con «Añadir».'].forEach(function (s) {
+        var li = document.createElement('li'); li.textContent = s; steps.appendChild(li);
+      });
+      steps.hidden = false;
+      warn.textContent = 'La aplicación instalada guarda sus datos aparte de Safari. Si ya registraste horas, copia tus datos antes (sección Copia de seguridad) y restáuralos dentro de la aplicación.';
+      warn.hidden = false;
+    } else {
+      text.textContent = 'Abre el menú del navegador y elige «Instalar aplicación» (Chrome, Edge) o «Añadir a pantalla de inicio». Si la opción no aparece, recarga la página una vez y vuelve a mirar.';
+    }
+    if ((deferred || isIOS) && !dismissed()) note.hidden = false;
+  }
+
+  function promptInstall() {
+    if (!deferred) { location.hash = '#ajustes'; return; }
+    var d = deferred; deferred = null;
+    try {
+      d.prompt();
+      d.userChoice.then(function (r) { if (r && r.outcome === 'accepted') toast('Instalando la aplicación…'); render(); }, render);
+    } catch (e) { render(); }
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; render(); });
+  window.addEventListener('appinstalled', function () { deferred = null; render(); toast('Aplicación instalada.'); });
+  try {
+    var mq = window.matchMedia('(display-mode: standalone)');
+    if (mq.addEventListener) mq.addEventListener('change', render);
+  } catch (e) { /* opcional */ }
+
+  $('installBtn').addEventListener('click', promptInstall);
+  $('installNoteBtn').addEventListener('click', promptInstall);
+  $('installNoteX').addEventListener('click', function () { setDismissed(); $('installNote').hidden = true; });
+  render();
+
+  /* pide al navegador que no borre los datos guardados cuando falte espacio */
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) { /* opcional */ }
+
+  /* service worker: solo con https o localhost */
+  var okHost = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && okHost) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* la app sigue funcionando sin modo offline */ });
+    });
+  }
+})();
 </script>
 </body>
 </html>
