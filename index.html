@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Registro de Horas</title>
 <link rel="manifest" href="manifest.webmanifest">
+<!-- TEMAS:CABECERA:INICIO (generado) -->
 <script>
 (function () {
   try {
-    var m = { bosque: 'dark', editorial: 'light', terracota: 'dark', amatista: 'dark' };
+    var m = { "bosque": "dark", "editorial": "light", "terracota": "dark", "amatista": "dark" };
     var v = localStorage.getItem('registro-horas-theme');
     if (Object.prototype.hasOwnProperty.call(m, v)) {
       var h = document.documentElement;
@@ -18,6 +19,7 @@
   } catch (e) { /* sin almacenamiento: queda el tema predeterminado */ }
 })();
 </script>
+<!-- TEMAS:CABECERA:FIN -->
 <meta name="theme-color" content="#223a63" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Registro de horas de precursorado: ministerio y actividades teocráticas.">
@@ -600,10 +602,8 @@ img, svg, video { max-width: 100%; }
 .splash-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; color: var(--head-ink); }
 .splash-sub { margin: 0; font-size: 12px; color: var(--head-muted); }
 .splash .rf-link { font-weight: 700; text-decoration: none; background: linear-gradient(90deg, #8b94ff, #c58bfa); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-
-/* =====================================================
-   TEMAS: cada paleta redefine los tokens de color
-   ===================================================== */
+/* TEMAS:CSS:INICIO (generado) */
+/* Temas de color. Bloque generado por tools/temas/generar_temas.py: no editar a mano. */
 :root[data-palette="bosque"] {
   --bg: #0a1412;
   --surface: #12221e;
@@ -624,8 +624,8 @@ img, svg, video { max-width: 100%; }
   --theo-bg: #3c3e1f;
   --theo-text: #fbbf24;
   --on-theo: #0a1412;
-  --good: #4ade80;
   --good-bg: #1b402e;
+  --good: #4ade80;
   --danger-bg: #322d2a;
   --danger: #f87171;
   --on-danger: #0a1412;
@@ -656,8 +656,8 @@ img, svg, video { max-width: 100%; }
   --theo-bg: #f1ebfe;
   --theo-text: #7a50d7;
   --on-theo: #ffffff;
-  --good: #137638;
   --good-bg: #daebe0;
+  --good: #137638;
   --danger-bg: #fae1e1;
   --danger: #dc2626;
   --on-danger: #ffffff;
@@ -688,8 +688,8 @@ img, svg, video { max-width: 100%; }
   --theo-bg: #283940;
   --theo-text: #38bdf8;
   --on-theo: #171210;
-  --good: #4ade80;
   --good-bg: #2a3b29;
+  --good: #4ade80;
   --danger-bg: #422824;
   --danger: #f87171;
   --on-danger: #171210;
@@ -720,8 +720,8 @@ img, svg, video { max-width: 100%; }
   --theo-bg: #432744;
   --theo-text: #f472b6;
   --on-theo: #110e1b;
-  --good: #4ade80;
   --good-bg: #233739;
+  --good: #4ade80;
   --danger-bg: #3b2435;
   --danger: #f87171;
   --on-danger: #110e1b;
@@ -760,6 +760,7 @@ html[data-palette] .ring-track { stroke: var(--line); }
 }
 .btn-check:checked + .theme-opt .theme-tick { display: grid; }
 @media (max-width: 575.98px) { .theme-grid { grid-template-columns: 1fr 1fr; } }
+/* TEMAS:CSS:FIN */
 </style>
 </head>
 <body>
@@ -1063,7 +1064,8 @@ html[data-palette] .ring-track { stroke: var(--line); }
         </div>
       </article>
 
-            <article class="card panel" id="personalizacion">
+      <!-- TEMAS:TARJETA:INICIO (generado) -->
+      <article class="card panel" id="personalizacion">
         <div class="card-body">
           <h2 class="panel-title">Personalización</h2>
           <p class="mb-0" style="color:var(--muted)">Elige los colores de la aplicación. La elección se guarda en este dispositivo.</p>
@@ -1120,7 +1122,7 @@ html[data-palette] .ring-track { stroke: var(--line); }
           <p class="hint" id="themeStatus" aria-live="polite" style="margin:0">Tema activo: Azul JW (cambia a claro u oscuro según tu dispositivo).</p>
         </div>
       </article>
-
+<!-- TEMAS:TARJETA:FIN -->
       <article class="card panel">
         <div class="card-body">
           <h2 class="panel-title">Copia de seguridad</h2>
@@ -2073,12 +2075,18 @@ html[data-palette] .ring-track { stroke: var(--line); }
   }
 })();
 </script>
-
+<!-- TEMAS:JS:INICIO (generado) -->
 <script>
 (function () {
   'use strict';
   var KEY = 'registro-horas-theme';
-  var THEMES = {azul:{name:'Azul JW',mode:null,color:null,status:'Azul JW (cambia a claro u oscuro según tu dispositivo)'},bosque:{name:'Bosque profundo',mode:'dark',color:'#0a1412',status:'Bosque profundo (oscuro)'},editorial:{name:'Claro editorial',mode:'light',color:'#f8fafc',status:'Claro editorial (claro)'},terracota:{name:'Terracota y arena',mode:'dark',color:'#171210',status:'Terracota y arena (oscuro)'},amatista:{name:'Amatista nocturno',mode:'dark',color:'#110e1b',status:'Amatista nocturno (oscuro)'}};
+  var THEMES = {
+    azul: { name: 'Azul JW', mode: null, color: null, status: 'Azul JW (cambia a claro u oscuro según tu dispositivo)' },
+    "bosque": { name: "Bosque profundo", mode: "dark", color: "#0a1412", status: "Bosque profundo (oscuro)" },
+    "editorial": { name: "Claro editorial", mode: "light", color: "#f8fafc", status: "Claro editorial (claro)" },
+    "terracota": { name: "Terracota y arena", mode: "dark", color: "#171210", status: "Terracota y arena (oscuro)" },
+    "amatista": { name: "Amatista nocturno", mode: "dark", color: "#110e1b", status: "Amatista nocturno (oscuro)" }
+  };
   var DEFAULT_COLORS = { light: '#223a63', dark: '#0a1220' };
   var html = document.documentElement;
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -2115,5 +2123,6 @@ html[data-palette] .ring-track { stroke: var(--line); }
   }
 })();
 </script>
+<!-- TEMAS:JS:FIN -->
 </body>
 </html>

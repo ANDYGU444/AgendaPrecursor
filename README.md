@@ -44,3 +44,9 @@ Si cambias algo en `index.html`, cambia también el número `VERSION` al inicio 
 Así los dispositivos renuevan su copia guardada. La versión nueva se ve la segunda vez que se abre la aplicación.
 
 Hecho por RF · https://andygu444.github.io/rfcreativestudio/
+
+## Temas de color
+
+En Configuración → Personalización se puede cambiar el tema de la aplicación.
+Las paletas se definen en `tools/temas/paletas.json` y se generan en `index.html` con
+`python3 tools/temas/generar_temas.py`. Instrucciones para añadir una paleta nueva: `tools/temas/LEEME.md`.

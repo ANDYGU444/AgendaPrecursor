@@ -1,0 +1,52 @@
+{
+  "paletas": [
+    {
+      "id": "bosque",
+      "nombre": "Bosque profundo",
+      "modo": "oscuro",
+      "fondo": "#0A1412",
+      "tarjeta": "#12221E",
+      "borde": "#1E3832",
+      "acento1": "#34D399",
+      "acento2": "#FBBF24",
+      "texto1": "#F0FDF4",
+      "texto2": "#86EFAC"
+    },
+    {
+      "id": "editorial",
+      "nombre": "Claro editorial",
+      "modo": "claro",
+      "fondo": "#F8FAFC",
+      "tarjeta": "#FFFFFF",
+      "borde": "#E2E8F0",
+      "acento1": "#2563EB",
+      "acento2": "#8B5CF6",
+      "texto1": "#0F172A",
+      "texto2": "#64748B"
+    },
+    {
+      "id": "terracota",
+      "nombre": "Terracota y arena",
+      "modo": "oscuro",
+      "fondo": "#171210",
+      "tarjeta": "#241C18",
+      "borde": "#382B24",
+      "acento1": "#F97316",
+      "acento2": "#38BDF8",
+      "texto1": "#FAF5F0",
+      "texto2": "#A89990"
+    },
+    {
+      "id": "amatista",
+      "nombre": "Amatista nocturno",
+      "modo": "oscuro",
+      "fondo": "#110E1B",
+      "tarjeta": "#1C172B",
+      "borde": "#2D2545",
+      "acento1": "#A78BFA",
+      "acento2": "#F472B6",
+      "texto1": "#F5F3FF",
+      "texto2": "#A69EC2"
+    }
+  ]
+}
