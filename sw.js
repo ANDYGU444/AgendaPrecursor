@@ -1,7 +1,7 @@
 /* Service worker de Registro de Horas.
    Guarda la aplicación en caché para que abra sin conexión.
    Para publicar una versión nueva, cambia VERSION (así se renueva la caché). */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = 'registro-horas-' + VERSION;
 const SCOPE = self.registration.scope;
 

@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Registro de Horas</title>
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+(function () {
+  try {
+    var m = { bosque: 'dark', editorial: 'light', terracota: 'dark', amatista: 'dark' };
+    var v = localStorage.getItem('registro-horas-theme');
+    if (Object.prototype.hasOwnProperty.call(m, v)) {
+      var h = document.documentElement;
+      h.setAttribute('data-palette', v);
+      h.setAttribute('data-theme', m[v]);
+    }
+  } catch (e) { /* sin almacenamiento: queda el tema predeterminado */ }
+})();
+</script>
 <meta name="theme-color" content="#223a63" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Registro de horas de precursorado: ministerio y actividades teocráticas.">
@@ -587,6 +600,166 @@ img, svg, video { max-width: 100%; }
 .splash-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; color: var(--head-ink); }
 .splash-sub { margin: 0; font-size: 12px; color: var(--head-muted); }
 .splash .rf-link { font-weight: 700; text-decoration: none; background: linear-gradient(90deg, #8b94ff, #c58bfa); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+/* =====================================================
+   TEMAS: cada paleta redefine los tokens de color
+   ===================================================== */
+:root[data-palette="bosque"] {
+  --bg: #0a1412;
+  --surface: #12221e;
+  --surface-2: #192f2a;
+  --field: #0a1412;
+  --ink: #f0fdf4;
+  --muted: #86efac;
+  --line: #1e3832;
+  --brand: #34d399;
+  --brand-hover: #50d9a7;
+  --on-brand: #0a1412;
+  --link: #34d399;
+  --ministry: #34d399;
+  --ministry-bg: #184234;
+  --ministry-text: #34d399;
+  --on-ministry: #0a1412;
+  --theo: #fbbf24;
+  --theo-bg: #3c3e1f;
+  --theo-text: #fbbf24;
+  --on-theo: #0a1412;
+  --good: #4ade80;
+  --good-bg: #1b402e;
+  --danger-bg: #322d2a;
+  --danger: #f87171;
+  --on-danger: #0a1412;
+  --focus: rgba(52, 211, 153, 0.35);
+  --head-bg: #0a1412;
+  --head-ink: #f0fdf4;
+  --head-muted: #86efac;
+  --head-accent: #34d399;
+  color-scheme: dark;
+}
+:root[data-palette="editorial"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f9fafc;
+  --field: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --brand: #2563eb;
+  --brand-hover: #2055ca;
+  --on-brand: #ffffff;
+  --link: #2563eb;
+  --ministry: #2563eb;
+  --ministry-bg: #e5ecfd;
+  --ministry-text: #2461e5;
+  --on-ministry: #ffffff;
+  --theo: #8b5cf6;
+  --theo-bg: #f1ebfe;
+  --theo-text: #7a50d7;
+  --on-theo: #ffffff;
+  --good: #137638;
+  --good-bg: #daebe0;
+  --danger-bg: #fae1e1;
+  --danger: #dc2626;
+  --on-danger: #ffffff;
+  --focus: rgba(37, 99, 235, 0.35);
+  --head-bg: #f8fafc;
+  --head-ink: #0f172a;
+  --head-muted: #64748b;
+  --head-accent: #2563eb;
+  color-scheme: light;
+}
+:root[data-palette="terracota"] {
+  --bg: #171210;
+  --surface: #241c18;
+  --surface-2: #30251f;
+  --field: #171210;
+  --ink: #faf5f0;
+  --muted: #a89990;
+  --line: #382b24;
+  --brand: #f97316;
+  --brand-hover: #fa8737;
+  --on-brand: #171210;
+  --link: #f97316;
+  --ministry: #f97316;
+  --ministry-bg: #4a2c18;
+  --ministry-text: #f97316;
+  --on-ministry: #171210;
+  --theo: #38bdf8;
+  --theo-bg: #283940;
+  --theo-text: #38bdf8;
+  --on-theo: #171210;
+  --good: #4ade80;
+  --good-bg: #2a3b29;
+  --danger-bg: #422824;
+  --danger: #f87171;
+  --on-danger: #171210;
+  --focus: rgba(249, 115, 22, 0.35);
+  --head-bg: #171210;
+  --head-ink: #faf5f0;
+  --head-muted: #a89990;
+  --head-accent: #f97316;
+  color-scheme: dark;
+}
+:root[data-palette="amatista"] {
+  --bg: #110e1b;
+  --surface: #1c172b;
+  --surface-2: #261f3b;
+  --field: #110e1b;
+  --ink: #f5f3ff;
+  --muted: #a69ec2;
+  --line: #2d2545;
+  --brand: #a78bfa;
+  --brand-hover: #b39bfb;
+  --on-brand: #110e1b;
+  --link: #a78bfa;
+  --ministry: #a78bfa;
+  --ministry-bg: #352c50;
+  --ministry-text: #a78bfa;
+  --on-ministry: #110e1b;
+  --theo: #f472b6;
+  --theo-bg: #432744;
+  --theo-text: #f472b6;
+  --on-theo: #110e1b;
+  --good: #4ade80;
+  --good-bg: #233739;
+  --danger-bg: #3b2435;
+  --danger: #f87171;
+  --on-danger: #110e1b;
+  --focus: rgba(167, 139, 250, 0.35);
+  --head-bg: #110e1b;
+  --head-ink: #f5f3ff;
+  --head-muted: #a69ec2;
+  --head-accent: #a78bfa;
+  color-scheme: dark;
+}
+
+html[data-palette] .app-head { border-bottom: 1px solid var(--line); }
+html[data-palette] .ring-track { stroke: var(--line); }
+
+.theme-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.theme-item { min-width: 0; position: relative; }
+.theme-opt {
+  position: relative; display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 8px; cursor: pointer;
+  border: 2px solid var(--line); border-radius: 10px; background: var(--field); color: var(--ink); min-width: 0;
+}
+.theme-opt:hover { border-color: var(--muted); }
+.btn-check:checked + .theme-opt { border-color: var(--brand); box-shadow: 0 0 0 3px var(--focus); }
+.btn-check:focus-visible + .theme-opt { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-prev { display: block; height: 62px; padding: 8px; margin-bottom: 4px; border-radius: 7px; background: var(--pb); border: 1px solid var(--pl); }
+.tp-card { display: flex; align-items: center; gap: 5px; height: 100%; padding: 0 8px; border-radius: 5px; background: var(--pc); border: 1px solid var(--pl); }
+.tp-card i { display: block; width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.tp-d1 { background: var(--p1); }
+.tp-d2 { background: var(--p2); }
+.tp-line { display: block; flex: 1; min-width: 0; height: 5px; border-radius: 3px; background: var(--pt); opacity: .85; }
+.theme-name { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.theme-mode { font-size: .8rem; color: var(--muted); }
+.theme-tick {
+  display: none; position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; place-items: center;
+  border-radius: 50%; background: var(--brand); color: var(--on-brand); font-size: .8rem; font-weight: 700;
+}
+.btn-check:checked + .theme-opt .theme-tick { display: grid; }
+@media (max-width: 575.98px) { .theme-grid { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -890,6 +1063,64 @@ img, svg, video { max-width: 100%; }
         </div>
       </article>
 
+            <article class="card panel" id="personalizacion">
+        <div class="card-body">
+          <h2 class="panel-title">Personalización</h2>
+          <p class="mb-0" style="color:var(--muted)">Elige los colores de la aplicación. La elección se guarda en este dispositivo.</p>
+          <fieldset class="theme-fieldset">
+            <legend class="lbl">Tema</legend>
+            <div class="theme-grid">
+            <div class="theme-item">
+              <input type="radio" class="btn-check" name="themePick" id="th-azul" value="azul" checked>
+              <label class="theme-opt" for="th-azul">
+                <span class="theme-prev" style="--pb:#f2f4f8;--pc:#ffffff;--pl:#d6dce8;--p1:#4a6da7;--p2:#7b4f9d;--pt:#1b2434"><span class="tp-card"><i class="tp-d1"></i><i class="tp-d2"></i><b class="tp-line"></b></span></span>
+                <span class="theme-name">Azul JW</span>
+                <span class="theme-mode">Automático</span>
+                <span class="theme-tick" aria-hidden="true">✓</span>
+              </label>
+            </div>
+            <div class="theme-item">
+              <input type="radio" class="btn-check" name="themePick" id="th-bosque" value="bosque">
+              <label class="theme-opt" for="th-bosque">
+                <span class="theme-prev" style="--pb:#0a1412;--pc:#12221e;--pl:#1e3832;--p1:#34d399;--p2:#fbbf24;--pt:#f0fdf4"><span class="tp-card"><i class="tp-d1"></i><i class="tp-d2"></i><b class="tp-line"></b></span></span>
+                <span class="theme-name">Bosque profundo</span>
+                <span class="theme-mode">Oscuro</span>
+                <span class="theme-tick" aria-hidden="true">✓</span>
+              </label>
+            </div>
+            <div class="theme-item">
+              <input type="radio" class="btn-check" name="themePick" id="th-editorial" value="editorial">
+              <label class="theme-opt" for="th-editorial">
+                <span class="theme-prev" style="--pb:#f8fafc;--pc:#ffffff;--pl:#e2e8f0;--p1:#2563eb;--p2:#8b5cf6;--pt:#0f172a"><span class="tp-card"><i class="tp-d1"></i><i class="tp-d2"></i><b class="tp-line"></b></span></span>
+                <span class="theme-name">Claro editorial</span>
+                <span class="theme-mode">Claro</span>
+                <span class="theme-tick" aria-hidden="true">✓</span>
+              </label>
+            </div>
+            <div class="theme-item">
+              <input type="radio" class="btn-check" name="themePick" id="th-terracota" value="terracota">
+              <label class="theme-opt" for="th-terracota">
+                <span class="theme-prev" style="--pb:#171210;--pc:#241c18;--pl:#382b24;--p1:#f97316;--p2:#38bdf8;--pt:#faf5f0"><span class="tp-card"><i class="tp-d1"></i><i class="tp-d2"></i><b class="tp-line"></b></span></span>
+                <span class="theme-name">Terracota y arena</span>
+                <span class="theme-mode">Oscuro</span>
+                <span class="theme-tick" aria-hidden="true">✓</span>
+              </label>
+            </div>
+            <div class="theme-item">
+              <input type="radio" class="btn-check" name="themePick" id="th-amatista" value="amatista">
+              <label class="theme-opt" for="th-amatista">
+                <span class="theme-prev" style="--pb:#110e1b;--pc:#1c172b;--pl:#2d2545;--p1:#a78bfa;--p2:#f472b6;--pt:#f5f3ff"><span class="tp-card"><i class="tp-d1"></i><i class="tp-d2"></i><b class="tp-line"></b></span></span>
+                <span class="theme-name">Amatista nocturno</span>
+                <span class="theme-mode">Oscuro</span>
+                <span class="theme-tick" aria-hidden="true">✓</span>
+              </label>
+            </div>
+            </div>
+          </fieldset>
+          <p class="hint" id="themeStatus" aria-live="polite" style="margin:0">Tema activo: Azul JW (cambia a claro u oscuro según tu dispositivo).</p>
+        </div>
+      </article>
+
       <article class="card panel">
         <div class="card-body">
           <h2 class="panel-title">Copia de seguridad</h2>
@@ -916,7 +1147,7 @@ img, svg, video { max-width: 100%; }
       <article class="card panel">
         <div class="card-body">
           <h2 class="panel-title">Acerca de</h2>
-          <p class="about-meta">Registro de Horas · versión 1.0.0<br>Tus datos se guardan solo en este dispositivo.</p>
+          <p class="about-meta">Registro de Horas · versión 1.1.0<br>Tus datos se guardan solo en este dispositivo.</p>
           <p class="about-rf">Hecho por <a class="rf-mark" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio">RF</a></p>
         </div>
       </article>
@@ -1838,6 +2069,48 @@ img, svg, video { max-width: 100%; }
   if ('serviceWorker' in navigator && okHost) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () { /* la app sigue funcionando sin modo offline */ });
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'registro-horas-theme';
+  var THEMES = {azul:{name:'Azul JW',mode:null,color:null,status:'Azul JW (cambia a claro u oscuro según tu dispositivo)'},bosque:{name:'Bosque profundo',mode:'dark',color:'#0a1412',status:'Bosque profundo (oscuro)'},editorial:{name:'Claro editorial',mode:'light',color:'#f8fafc',status:'Claro editorial (claro)'},terracota:{name:'Terracota y arena',mode:'dark',color:'#171210',status:'Terracota y arena (oscuro)'},amatista:{name:'Amatista nocturno',mode:'dark',color:'#110e1b',status:'Amatista nocturno (oscuro)'}};
+  var DEFAULT_COLORS = { light: '#223a63', dark: '#0a1220' };
+  var html = document.documentElement;
+  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function saved() { try { var v = localStorage.getItem(KEY); return own(THEMES, v) ? v : 'azul'; } catch (e) { return 'azul'; } }
+  function toast(msg) {
+    var box = document.getElementById('toasts'); if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'toast app-toast show'; el.setAttribute('role', 'status');
+    var b = document.createElement('div'); b.className = 'toast-body'; b.textContent = msg;
+    el.appendChild(b); box.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
+  }
+  function apply(id) {
+    var t = THEMES[id];
+    if (id === 'azul') { html.removeAttribute('data-palette'); html.removeAttribute('data-theme'); }
+    else { html.setAttribute('data-palette', id); html.setAttribute('data-theme', t.mode); }
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var dark = /dark/.test(metas[i].getAttribute('media') || '');
+      metas[i].setAttribute('content', t.color || (dark ? DEFAULT_COLORS.dark : DEFAULT_COLORS.light));
+    }
+    var radio = document.getElementById('th-' + id); if (radio) radio.checked = true;
+    var st = document.getElementById('themeStatus'); if (st) st.textContent = 'Tema activo: ' + t.status + '.';
+  }
+  apply(saved());
+  var radios = document.querySelectorAll('input[name="themePick"]');
+  for (var i = 0; i < radios.length; i++) {
+    radios[i].addEventListener('change', function (e) {
+      var id = e.target.value; if (!own(THEMES, id)) return;
+      apply(id);
+      try { localStorage.setItem(KEY, id); } catch (err) { toast('Este navegador no guarda la elección: el tema se perderá al cerrar.'); return; }
+      toast('Tema aplicado: ' + THEMES[id].name + '.');
     });
   }
 })();
