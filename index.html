@@ -581,15 +581,14 @@ img, svg, video { max-width: 100%; }
 :root[data-theme="dark"] { --rf-a: #8b94ff; --rf-b: #c58bfa; }
 
 .app-head { padding-top: env(safe-area-inset-top, 0px); }
-.rf-sign { margin: 0; padding-top: 14px; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 12px; color: var(--muted); }
-.rf-sign a, .rf-mark {
-  font-weight: 700; text-decoration: none;
-  background: linear-gradient(90deg, var(--rf-a), var(--rf-b));
-  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-}
-.rf-sign a:hover { text-decoration: underline; text-decoration-color: var(--rf-b); }
+.rf-sign { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding-top: 14px; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: var(--muted); }
+/* Logo de RF (WebP animado; con "reducir movimiento" se usa el PNG estático) */
+.rf-logo-link { display: inline-flex; border-radius: 6px; line-height: 0; }
+.rf-logo-link picture { display: block; line-height: 0; }
+.rf-logo-link:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.rf-logo { display: block; height: 26px; width: auto; }
 .about-meta { margin: 0; color: var(--muted); }
-.about-rf { margin: 0; font-size: 12px; color: var(--muted); }
+.about-rf { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; color: var(--muted); }
 .install-steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 6px; }
 .install-warn { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: .92rem; }
 
@@ -598,10 +597,11 @@ img, svg, video { max-width: 100%; }
   gap: 14px; padding: 24px; background: var(--head-bg); color: var(--head-ink); text-align: center; transition: opacity .3s ease;
 }
 .splash.out { opacity: 0; pointer-events: none; }
-.splash img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.splash > img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
 .splash-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; color: var(--head-ink); }
-.splash-sub { margin: 0; font-size: 12px; color: var(--head-muted); }
-.splash .rf-link { font-weight: 700; text-decoration: none; background: linear-gradient(90deg, #8b94ff, #c58bfa); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.splash-sub { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font-size: 12px; color: var(--head-muted); }
+.splash .rf-logo { height: 44px; width: auto; }
+.splash .rf-logo-link:focus-visible { outline-color: var(--head-ink); }
 /* TEMAS:CSS:INICIO (generado) */
 /* Temas de color. Bloque generado por tools/temas/generar_temas.py: no editar a mano. */
 :root[data-palette="bosque"] {
@@ -767,7 +767,7 @@ html[data-palette] .ring-track { stroke: var(--line); }
 <div class="splash" id="splash" hidden>
   <img src="icons/icon-192.png" width="112" height="112" alt="">
   <p class="splash-title">Registro de Horas</p>
-  <p class="splash-sub">Hecho por <a class="rf-link" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio">RF</a></p>
+  <p class="splash-sub"><span>Hecho por</span> <a class="rf-logo-link" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="icons/rf-logo.png"><img class="rf-logo" src="icons/rf-logo.webp" alt="RF Creative Studio" width="62" height="44" decoding="async"></picture></a></p>
 </div>
 <script>
 (function () {
@@ -1149,15 +1149,15 @@ html[data-palette] .ring-track { stroke: var(--line); }
       <article class="card panel">
         <div class="card-body">
           <h2 class="panel-title">Acerca de</h2>
-          <p class="about-meta">Registro de Horas · versión 1.1.0<br>Tus datos se guardan solo en este dispositivo.</p>
-          <p class="about-rf">Hecho por <a class="rf-mark" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio">RF</a></p>
+          <p class="about-meta">Registro de Horas · versión 1.2.0<br>Tus datos se guardan solo en este dispositivo.</p>
+          <p class="about-rf"><span>Hecho por</span> <a class="rf-logo-link" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="icons/rf-logo.png"><img class="rf-logo" src="icons/rf-logo.webp" alt="RF Creative Studio" width="37" height="26" decoding="async"></picture></a></p>
         </div>
       </article>
 
     </div>
   </section>
 </main>
-<footer class="wrap rf-sign">Hecho por <a href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio">RF</a></footer>
+<footer class="wrap rf-sign"><span>Hecho por</span> <a class="rf-logo-link" href="https://andygu444.github.io/rfcreativestudio/" target="_blank" rel="noopener" title="RF Creative Studio"><picture><source media="(prefers-reduced-motion: reduce)" srcset="icons/rf-logo.png"><img class="rf-logo" src="icons/rf-logo.webp" alt="RF Creative Studio" width="37" height="26" decoding="async"></picture></a></footer>
 
 
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="cmTitle" aria-hidden="true">
